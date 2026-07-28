@@ -22,19 +22,18 @@
 <p align="center"> This is a snowy cloud kingdom for my personal NixOS config files.</p>
 Includes the following:
 <ul>
-  <li>Wayland with xorg compatibility through xWayland </li>
-  <li>Latest kernel w/ Sched-ext & Ananicy rules + CachyOS proton </li>
+  <li>Cachy Kernel w/ SCX & Ananicy rules </li>
   <li>Cachix setup for quick builds</li>
   <li>Home-manager</li>
   <li>Plasma-manager</li>
-  <li>Nvf/Nixvim? - WIP </li>
-  <li>Hyprland and KDE Plasma</li>
-  <li>Waybar, Fuzzel, Cliphist, MPVpaper </li>
-  <li>Stylix Integration for system themeing</li> 
+  <li>Nixvim </li>
+  <li>Hyprland(LUA config) and KDE Plasma</li>
+  <li>Noctalia Shell + Greeter V5 </li>
+  <li>Stylix Integration for general system themeing</li> 
   <li>Spicetify w/ adblock & addons</li>
   <li>Pipewire Low Latency audio</li>
   <li>Automatic garbage collection and nix store optimizations</li>
   <li> Dev flakes for C# </li>
-  <li> AMDGPU configurations </li>
+  <li> AMDGPU, and gaming optimizations/configurations </li>
   <!-- add dev flakes for different ENVs -->
 </ul>
