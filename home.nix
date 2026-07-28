@@ -1,7 +1,7 @@
-{ config, lib, inputs, pkgs, stylix, home-manager, ... }:
+{ config, lib, inputs, pkgs, home-manager, ... }:
 {
   imports = [
-    ./hyprland.nix
+    ./hyprlandlua.nix
     ./plasma.nix
   ];
   home.stateVersion = "26.05"; # Your Home Manager state version
@@ -10,29 +10,16 @@
   home.packages = with pkgs; [
     waybar
     cava
-    fuzzel
+    evtest
   ];
   home.sessionVariables = {
-    LOW_LATENCY_LAYER= "1";
-    XDG_SESSION_DESKTOP = "Hyprland";
     XDG_SESSION_TYPE = "wayland";
     XDG_CURRENT_DESKTOP = "Hyprland";
-    ELECTRON_OZONE_PLATFORM_HINT = "wayland";
     QS_ICON_THEME = "kora";
   };
   xdg.enable = true;
   home.pointerCursor.enable = true;
   programs = {
-    fuzzel = {
-      enable = true;
-      settings = {
-        main = {
-          font = lib.mkForce "mononoki Nerd Font:size=15";
-          icon-theme = "kora";
-          icons-enabled = true;
-        }; 
-      };
-    };
     kitty = {
       enable = true;
       settings = {

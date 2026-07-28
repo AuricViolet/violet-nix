@@ -1,5 +1,8 @@
 { pkgs, pkgs-stable, chaotic, config, inputs, lib, ... }:
+
 {
+#imports = [ inputs.noctalia-greeter.nixosModules.default ];
+
 environment.systemPackages = (with pkgs; [
     inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
     mission-center
@@ -9,7 +12,6 @@ environment.systemPackages = (with pkgs; [
     grimblast
     mpvpaper
     vesktop
-    mangohud
     kdePackages.spectacle
     clang
     clang-tools
@@ -23,8 +25,6 @@ environment.systemPackages = (with pkgs; [
     oreo-cursors-plus
     kdePackages.wacomtablet
     kdePackages.sddm-kcm
-    rocmPackages.rocminfo
-    rocmPackages.rocm-smi
     python3
     haruna
     android-tools
@@ -32,7 +32,6 @@ environment.systemPackages = (with pkgs; [
     rar
     pwvucontrol
     easyeffects
-    wineWow64Packages.stable
     p3x-onenote
     qbittorrent
     jackett
@@ -48,6 +47,7 @@ environment.systemPackages = (with pkgs; [
     slurp
     imagemagick
     wl-clipboard
+    wl-clip-persist
     protontricks
     winetricks
     ripgrep
@@ -76,15 +76,10 @@ environment.systemPackages = (with pkgs; [
       switch = "sudo nixos-rebuild switch";
     };
     gpu-screen-recorder.enable = true;
-    yazi.enable = true;
     obs-studio = {
       enable = true;
       plugins = with pkgs.obs-studio-plugins; [
-        #wlrobs
         obs-vaapi
-        #obs-pipewire-audio-capture
-        #obs-gstreamer
-        #obs-vkcapture
      ];
     };
     hyprland.enable = true;
@@ -101,30 +96,14 @@ environment.systemPackages = (with pkgs; [
     firefox.enable = true;
     dconf.enable = true;
     partition-manager.enable = true;
-    appimage = {
-      enable = true;
-      binfmt = true;
-      package = pkgs.appimage-run.override {
-        extraPkgs = pkgs: [
-          pkgs.icu
-          pkgs.libxcrypt  
-          pkgs.libxcrypt-legacy
-          pkgs.mesa
-          pkgs.vulkan-loader
-          pkgs.vulkan-tools
-          pkgs.zstd
-        ];
-      };
-    };
 };
 
  environment.sessionVariables = {
-    KWIN_LOW_LATENCY = "1";
     LOW_LATENCY_LAYER= "1";
-    KDE_NO_PRELOADING = "0"; 
     MOZ_ENABLE_WAYLAND= "1";
     NIXOS_OZONE_WL = "1";
     STEAM_FORCE_WAYLAND = "1";
+    ELECTRON_OZONE_PLATFORM_HINT = "wayland";
     XDG_MENU_PREFIX = "plasma-";
     AMD_VULKAN_ICD = "RADV";
   };
@@ -141,8 +120,4 @@ environment.systemPackages = (with pkgs; [
       nerd-fonts.mononoki
       ];
   };
-
-  environment.plasma6.excludePackages = with pkgs.kdePackages; [
-    elisa
-  ];
 }
