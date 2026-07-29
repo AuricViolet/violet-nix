@@ -17,7 +17,7 @@ hl.config({
         follow_mouse = 1,
     },
     render = {
-        direct_scanout = 1,
+        direct_scanout = true,
     },
     general = {
         gaps_in = 5,
@@ -44,7 +44,7 @@ hl.config({
 
 hl.monitor({
     output = "DP-3",
-    mode = "2560x1440@179",
+    mode = "2560x1440@179.95200",
     position = "0x0",
     scale = 1.0,
     vrr = 1
@@ -53,7 +53,7 @@ hl.monitor({
 hl.monitor({
     output = "HDMI-A-1",
     mode = "1920x1080@60",
-    position = "2560x-200",
+    position = "2560x0",
     scale = 1.0,
     transform = 3,
     vrr = 0
@@ -71,8 +71,8 @@ hl.workspace_rule({workspace = "9", monitor = "HDMI-A-1"})
 hl.workspace_rule({workspace = "10", monitor = "HDMI-A-1"})
 
 --Window Rules
-hl.window_rule({ match = { class = "^steam_app_.*$" }, fullscreen = true, immediate = true })
-
+hl.window_rule({ match = { class = "^steam_app_.*$" }, render_unfocused = true; fullscreen = true, no_blur = true, no_anim = true, immediate = true })
+hl.window_rule({ match = { class = "ffxiv_dx11.exe" }, render_unfocused = true; fullscreen = true, no_blur = true, no_anim = true, immediate = true })
 -- Binds
 local Mod = "SUPER" -- Sets "Windows" key as main modifier
 
@@ -107,9 +107,8 @@ hl.bind(Mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 --Autostart
 hl.on("hyprland.start", function () 
-  hl.exec_cmd("kitty")
-  hl.exec_cmd("noctalia")
   hl.exec_cmd("vesktop")
+  hl.exec_cmd("udiskie &")
   hl.exec_cmd("easyeffects --gapplication-service")
   hl.exec_cmd("wl-clip-persist --clipboard regular ")
 end)

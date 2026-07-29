@@ -4,6 +4,10 @@
 security.rtkit.enable = true;
 xdg.portal.enable = true;
 xdg.portal.config = {
+  hyprland = {
+    default = [ "hyprland" "gtk" ];
+      "org.freedesktop.impl.portal.FileChooser" = [ "kde" ];
+  };
   common = {
     default = [ "hyprland" ];
   };
@@ -31,10 +35,17 @@ services = {
     extraConfig.pipewire."92-low-latency" = {
       "context.properties" = {
       "default.clock.rate" = 48000;
-      "default.clock.quantum" = 32;
-      "default.clock.min-quantum" = 32;
-      "default.clock.max-quantum" = 32;
+      "default.clock.allowed-rates" = [ 32000 44100 48000 ];
+      "default.clock.quantum" = 64;
+      "default.clock.min-quantum" = 64;
+      "default.clock.max-quantum" = 64;
       };
+    extraConfig.pipewire-pulse."93-pulse-low-latency" = {
+        "pulse.properties" = {
+        "pulse.min.req" = "64/48000";
+        "pulse.min.quantum" = "64/48000";
+        };
+      };      
     };
   };
 };

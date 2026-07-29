@@ -10,6 +10,7 @@ environment.systemPackages = (with pkgs; [
     ananicy-rules-cachyos_git
     openal
     grimblast
+    obsidian
     mpvpaper
     vesktop
     kdePackages.spectacle
@@ -49,7 +50,7 @@ environment.systemPackages = (with pkgs; [
     wl-clipboard
     wl-clip-persist
     protontricks
-    winetricks
+    udiskie
     ripgrep
     protonup-rs
     alcom
@@ -72,6 +73,7 @@ environment.systemPackages = (with pkgs; [
   ]);
 
   programs = {
+    kdeconnect.enable = true;
     bash.shellAliases = {
       switch = "sudo nixos-rebuild switch";
     };
@@ -83,6 +85,7 @@ environment.systemPackages = (with pkgs; [
      ];
     };
     hyprland.enable = true;
+    hyprland.withUWSM = true;
     gamescope.enable = true;
     gamemode.enable = true;
     steam = {
@@ -100,9 +103,7 @@ environment.systemPackages = (with pkgs; [
 
  environment.sessionVariables = {
     LOW_LATENCY_LAYER= "1";
-    MOZ_ENABLE_WAYLAND= "1";
     NIXOS_OZONE_WL = "1";
-    STEAM_FORCE_WAYLAND = "1";
     ELECTRON_OZONE_PLATFORM_HINT = "wayland";
     XDG_MENU_PREFIX = "plasma-";
     AMD_VULKAN_ICD = "RADV";
