@@ -11,7 +11,9 @@
       autoLoad = true;
       settings.flavour = "mocha";
     };
-    clipboard.providers.wl-copy.enable = true;
+    clipboard = {
+      providers.wl-copy.enable = true;
+    };
     opts = {
       number = true;
       relativenumber = true;
@@ -19,6 +21,12 @@
       ignorecase = true;
       smartcase = true;
       background = "dark";
+      backspace = "indent,eol,start";
+      clipboard = "unnamedplus";
+      selection = "exclusive";
+      selectmode = "mouse,key";
+      mousemodel = "popup";
+      keymodel = "startsel,stopsel";
    };
    plugins = {
       godot.enable = true;
@@ -46,7 +54,7 @@
         change_to_vcs_root = true;
         config = {
           footer = [
-            "Unbalanced forces perish in the void..."
+            "How can they meet us face to face till we have faces?"
           ];
           header = [
           "░██    ░██ ░██           ░██               ░██       ░███    ░██ ░██           "
@@ -120,6 +128,54 @@
       gitsigns.enable = true;
     };
     keymaps = [
+  {
+    mode = [ "n" "v" ];
+    key = "<C-s>";
+    action = "<cmd>w<CR>";
+  }
+  {
+    mode = "i";
+    key = "<C-s>";
+    action = "<C-o><cmd>w<CR>";
+  }
+
+  # --- Standard Editor Shortcuts ---
+  # Copy (Ctrl + C) in visual mode
+  {
+    mode = "v";
+    key = "<C-c>";
+    action = "\"+y";
+  }
+  # Cut (Ctrl + X) in visual mode
+  {
+    mode = "v";
+    key = "<C-x>";
+    action = "\"+d";
+  }
+  # Paste (Ctrl + V) in normal and visual modes
+  {
+    mode = [ "n" "v" ];
+    key = "<C-v>";
+    action = "\"+p";
+  }
+  # Paste (Ctrl + V) while typing in insert mode
+  {
+    mode = "i";
+    key = "<C-v>";
+    action = "<C-r>+";
+  }
+  # Undo (Ctrl + Z) across normal and insert modes
+  {
+    mode = [ "n" "i" ];
+    key = "<C-z>";
+    action = "<cmd>undo<CR>";
+  }
+  # Select All (Ctrl + A)
+  {
+    mode = [ "n" "i" "v" ];
+    key = "<C-a>";
+    action = "<cmd>normal! ggVG<CR>";
+  }
   # File tree
   {
     action = "<cmd>NvimTreeToggle<CR>";

@@ -2,16 +2,16 @@
 
 {
   imports = [
-    ./hardware-configuration.nix #hardware specific config including filesystem mounts, should rebuild this each new install with nixos-generate-config
+    ./hardware-configuration.nix #hardware specific config including filesystem mounts, should rebuild this each new install with nixos-generate-config if it's not already there.
     inputs.spicetify-nix.nixosModules.default #not sure if this needs to be here or not.
     ./packages.nix #packages
     ./cpugpu.nix #cpu/gpu specific configs
     ./boot.nix #boot configuration
     ./services.nix #services and system options
     ./spicetify.nix #spicetify client with adblock
-    ./stylix.nix
-    ./nixvim.nix
-
+    ./sops.nix
+    ./stylix.nix #stylix
+    ./nixvim.nix #nixvim
   ];
 
   zramSwap.enable = true;
@@ -21,12 +21,12 @@
   i18n.defaultLocale = "en_CA.UTF-8";
   networking.hostName = "boreas";
   networking.networkmanager.enable = true;
-  system.autoUpgrade = {
+  system.autoUpgrade = { 
     enable = false;
     allowReboot = false;
   };
 
-  nix.settings = {
+  nix.settings = { # Some helpful nix settings along with some caches nix offers to speed up builds and downloads.
     download-buffer-size = 536870912;
     experimental-features = [ "nix-command" "flakes" ];
     auto-optimise-store = true;
@@ -39,7 +39,7 @@
       ];
   };
   nix.optimise.automatic =true;
-    nix.gc = { 
+    nix.gc = { # Deletes old generatiosn and cleans up nix store.
       automatic = true;
       dates = "daily";
       options = "-d";
@@ -53,14 +53,14 @@
   users.users.isolde = {
     isNormalUser = true;
     description = "isolde";
-    extraGroups = [ "networkmanager" "input" "wheel" "docker" "libvirtd" "audio" "gamemode" "video" "render"];
+    extraGroups = [ "networkmanager" "input" "wheel" "uinput" "docker" "libvirtd" "audio" "gamemode" "video" "render"];
     packages = with pkgs; [
-    kdePackages.kate
-    kdePackages.filelight
+      kdePackages.kate
+      kdePackages.filelight
     ];
     };
 
-  security.pam.loginLimits = [
+  security.pam.loginLimits = [ # Stops the system from moving audio data to the hard drive as readily, and may prevent sound dropping.
   {
     domain = "@audio";
     type = "-";
@@ -68,7 +68,7 @@
     value = "unlimited";
   }
 ];
-  security.sudo.wheelNeedsPassword = false;
+  #security.sudo.wheelNeedsPassword = false;
   nixpkgs.config.allowUnfree = true;
 
 }

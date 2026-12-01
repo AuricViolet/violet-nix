@@ -1,20 +1,16 @@
-{config,pkgs,lib, ... }:
+{config,pkgs,pkgs-stable,lib, ... }:
 {
   powerManagement.cpuFreqGovernor = "performance";
   hardware.graphics = {
     enable = true;
-    extraPackages = with pkgs; [
-      libva-vdpau-driver
-      rocmPackages.clr.icd
-      libvdpau-va-gl
-      mesa
-      libva
-      libva-utils
-    ];
+    enable32Bit = true;
+    package   = pkgs-stable.mesa;
+    package32 = pkgs-stable.pkgsi686Linux.mesa;
   };
   hardware.amdgpu.opencl.enable = true;
-  hardware.graphics.enable32Bit = true;
   hardware.cpu.amd.updateMicrocode = true;
+  hardware.logitech.wireless.enable = true;
+  hardware.uinput.enable = true;
   hardware.enableAllFirmware = true;
   hardware.firmware = with pkgs; [ wireless-regdb ];
   services.xserver.videoDrivers = [ "amdgpu" ];
@@ -22,5 +18,5 @@
   hardware.bluetooth.enable = true;
   services.ananicy.enable = true;
   services.ananicy.package = pkgs.ananicy-cpp;
-  services.ananicy.rulesProvider = pkgs.ananicy-rules-cachyos;
+  services.ananicy.rulesProvider = pkgs.ananicy-rules-cachyos; #Uses Cachyos rules from chaotic-nyx
 }

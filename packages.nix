@@ -1,17 +1,20 @@
 { pkgs, pkgs-stable, chaotic, config, inputs, lib, ... }:
-
 {
-#imports = [ inputs.noctalia-greeter.nixosModules.default ];
-
-environment.systemPackages = (with pkgs; [
-    inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
+/*
+  The environment.systemPackages is a list of packages installed system-wide.
+*/
+environment.systemPackages = (with pkgs;[
+    inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default # Imports the noctalia-greeter NixOS module, it's declared in flake.nix, which is why we can use it here.
     mission-center
-    lmstudio
+    piper
     ananicy-rules-cachyos_git
     openal
+    dnsmasq
     grimblast
     obsidian
     mpvpaper
+    linux-wallpaperengine
+    ffmpeg
     vesktop
     kdePackages.spectacle
     clang
@@ -24,43 +27,48 @@ environment.systemPackages = (with pkgs; [
     yabridge
     yabridgectl
     oreo-cursors-plus
-    kdePackages.wacomtablet
     kdePackages.sddm-kcm
-    python3
     haruna
     android-tools
+    protonup-qt
     git
     rar
     pwvucontrol
     easyeffects
     p3x-onenote
+    blanket
+    prismlauncher
+    parabolic
     qbittorrent
     jackett
     krita
     fetch
+    appimage-run
     p7zip
     wineWow64Packages.stable
     dotnetCorePackages.sdk_9_0
-    rustc
-    rustup
-    cargo
     libnotify
     slurp
-    imagemagick
     wl-clipboard
     wl-clip-persist
     protontricks
-    udiskie
-    ripgrep
-    protonup-rs
     alcom
+    impression
+    ripgrep
+    shotcut
+    vkbasalt
+    gearlever
+    age
+    gpu-screen-recorder-ui
+    sops
+    llama-cpp-vulkan
     unityhub
     xivlauncher
     vscode-fhs
     fastfetch
     godot-mono
     blender
-    (pkgs.catppuccin-sddm.override {
+    (pkgs.catppuccin-sddm.override { # I have this set for SDDM but I use noctalia-greeter, so this is just here in case I want to use SDDM in the future.
       flavor = "mocha";
       accent = "mauve";
       font  = "Noto Sans";
@@ -68,12 +76,21 @@ environment.systemPackages = (with pkgs; [
       background = "${./assets/wallpapers/snowyforest.jpg}";
       loginBackground = true;
     })
-  ]) ++ (with pkgs-stable; [
-    reaper
+    solaar
+  ]) ++ (with pkgs-stable; [ # Declares packages that I want to revert to stable versions of, if the unstable version is broken or has an annoying bug.
+# insert stable pkgs
   ]);
-
   programs = {
-    kdeconnect.enable = true;
+    appimage.enable = true;
+    appimage.binfmt = true;
+    appimage.package = pkgs.appimage-run.override { extraPkgs = pkgs: [
+      pkgs.icu
+      pkgs.libxcrypt-legacy
+      pkgs.fuse 
+      #pkgs.python312
+      #pkgs.python312Packages.torch
+    ]; };
+    #virt-manager.enable = true;
     bash.shellAliases = {
       switch = "sudo nixos-rebuild switch";
     };
@@ -100,7 +117,9 @@ environment.systemPackages = (with pkgs; [
     dconf.enable = true;
     partition-manager.enable = true;
 };
-
+/*
+  These are environment variables that are set system-wide. Fun fact: You can add proton env vars here as well.
+*/
  environment.sessionVariables = {
     LOW_LATENCY_LAYER= "1";
     NIXOS_OZONE_WL = "1";
@@ -109,6 +128,7 @@ environment.systemPackages = (with pkgs; [
     AMD_VULKAN_ICD = "RADV";
   };
 
+# extra fonts required for some apps to display text correctly.
   fonts = {
     fontconfig.cache32Bit = true;
     fontconfig.enable = true;
@@ -121,4 +141,9 @@ environment.systemPackages = (with pkgs; [
       nerd-fonts.mononoki
       ];
   };
+  #virtualisation.docker.enable = true;
+  #virtualisation.libvirtd = {
+  #enable = true;
+  #qemu.vhostUserPackages = with pkgs; [ virtiofsd ];
+#};
 }

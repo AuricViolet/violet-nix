@@ -31,8 +31,9 @@ order = [ "default" ]
     concave_edge_corners = true
     contact_shadow = false
     enabled = true
-    end = [ "recorder", "clock", "cat_2", "network", "session" ]
+    end = [ "recorder", "cat_4", "network", "clock", "session" ]
     font_family = "Mononoki Nerd Font"
+    font_scale = 1.0
     font_weight = 500
     hover_highlight = true
     layer = "top"
@@ -52,7 +53,7 @@ order = [ "default" ]
     shadow = true
     show_on_workspace_switch = true
     smart_auto_hide = false
-    start = [ "control-center", "wallpaper", "mpvpaper", "cat_3" ]
+    start = [ "control-center", "wallpaper", "cat_3" ]
     thickness = 34
     widget_spacing = 6
 
@@ -77,16 +78,21 @@ sync_all_monitors = false
 
 [calendar]
 enabled = false
+event_date_format = "%A %e %B"
+event_time_format = "%H:%M"
 refresh_minutes = 15
 
 [control_center]
 hidden_tabs = []
+show_session_button = true
+show_shortcut_labels = true
 sidebar = "compact"
 sidebar_section = "compact"
 width = 700
 
     [control_center.calendar]
     show_events_card = true
+    show_week_numbers = false
 
     [[control_center.shortcuts]]
     type = "wifi"
@@ -123,6 +129,8 @@ widget_order = [ "desktop-widget-0000000000000001" ]
     cy = 720.0
     enabled = true
     output = "DP-3"
+    placement_height = 1440.0
+    placement_width = 2560.0
     rotation = 0.0
     type = "fancy_audio_visualizer"
 
@@ -133,13 +141,13 @@ widget_order = [ "desktop-widget-0000000000000001" ]
 active_monitor_only = false
 active_opacity = 1.0
 active_scale = 1.0
-auto_hide = true
+auto_hide = false
 background_opacity = 0.5
 border = "outline"
 border_width = 0.0
 concave_edge_corners = true
 cross_axis_padding = 8
-enabled = true
+enabled = false
 icon_size = 32
 inactive_opacity = 0.85000002384185791
 inactive_scale = 0.85000002384185791
@@ -148,13 +156,14 @@ launcher_custom_image = "/home/isolde/nixos/assets/avatar.png"
 launcher_custom_image_colorize = false
 launcher_icon = "grid-dots"
 launcher_position = "start"
+layer = "top"
 magnification = true
 magnification_scale = 1.4500000476837158
 main_axis_padding = 9
 margin_edge = 0
 margin_ends = 0
 monitors = [ "DP-3" ]
-pinned = []
+pinned = [ "xivlauncher" ]
 position = "bottom"
 radius = 16
 radius_bottom_left = 16
@@ -216,6 +225,7 @@ pre_action_fade_seconds = 0
     action = "lock"
     command = ""
     enabled = true
+    locked_timeout = 0.0
     resume_command = ""
     timeout = 600.0
 
@@ -223,6 +233,7 @@ pre_action_fade_seconds = 0
     action = "lock_and_suspend"
     command = ""
     enabled = true
+    locked_timeout = 0.0
     resume_command = ""
     timeout = 900.0
 
@@ -230,14 +241,18 @@ pre_action_fade_seconds = 0
     action = "screen_off"
     command = ""
     enabled = true
+    locked_timeout = 0.0
     resume_command = ""
     timeout = 660.0
 
 [keybinds]
 cancel = [ "Escape" ]
+copy = [ "Ctrl+c" ]
+delete = [ "Delete" ]
 down = [ "Down" ]
 left = [ "Left" ]
 right = [ "Right" ]
+save = [ "Ctrl+s" ]
 tab_next = [ "Tab" ]
 tab_previous = [ "Shift+ISO_Left_Tab" ]
 up = [ "Up" ]
@@ -252,18 +267,20 @@ sunset = ""
 
 [lockscreen]
 allow_empty_password = false
-blur_intensity = 0.5
+blur_intensity = 0.0
 blurred_desktop = false
 enabled = true
 fingerprint = true
+lock_before_suspend = true
 monitors = [ "DP-3" ]
-tint_intensity = 0.30000001192092896
+tint_intensity = 0.0
 wallpaper = ""
 
 [lockscreen_widgets]
 enabled = true
 schema_version = 2
 widget_order = [
+    "lockscreen-login-box@FALLBACK",
     "lockscreen-login-box@HDMI-A-1",
     "lockscreen-login-box@DP-3",
     "lockscreen-widget-0000000000000001",
@@ -276,12 +293,14 @@ widget_order = [
     visible = true
 
     [lockscreen_widgets.widget."lockscreen-login-box@DP-3"]
-    box_height = 70.0
-    box_width = 400.0
+    box_height = 196.0
+    box_width = 720.0
     cx = 1296.0
     cy = 787.0
     enabled = true
     output = "DP-3"
+    placement_height = 1440.0
+    placement_width = 2560.0
     rotation = 0.0
     type = "login_box"
 
@@ -292,17 +311,52 @@ widget_order = [
         center_password_text = false
         input_opacity = 1.0
         input_radius = 6.0
+        layout = "regular"
         show_caps_lock = true
         show_keyboard_layout = true
         show_login_button = true
+        show_media = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@FALLBACK"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    enabled = true
+    output = "FALLBACK"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@FALLBACK".settings]
+        background_color = "surface_variant"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
 
     [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
-    box_height = 70.0
-    box_width = 400.0
+    box_height = 196.0
+    box_width = 720.0
     cx = 540.0
     cy = 1801.0
     enabled = true
     output = "HDMI-A-1"
+    placement_height = 1920.0
+    placement_width = 1080.0
     rotation = 0.0
     type = "login_box"
 
@@ -313,9 +367,14 @@ widget_order = [
         center_password_text = false
         input_opacity = 1.0
         input_radius = 6.0
+        layout = "regular"
         show_caps_lock = true
         show_keyboard_layout = true
         show_login_button = true
+        show_media = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
     box_height = 256.0
@@ -324,6 +383,8 @@ widget_order = [
     cy = 480.0
     enabled = true
     output = "DP-3"
+    placement_height = 1440.0
+    placement_width = 2560.0
     rotation = 0.0
     type = "clock"
 
@@ -349,6 +410,8 @@ widget_order = [
     cy = 1056.0
     enabled = true
     output = "DP-3"
+    placement_height = 1440.0
+    placement_width = 2560.0
     rotation = 0.0
     type = "fancy_audio_visualizer"
 
@@ -366,12 +429,14 @@ background_opacity = 1.0
 border = true
 collapse_on_dismiss = true
 enable_daemon = true
-layer = "top"
-monitors = [ "DP-3" ]
+history_retention_hours = 0
+layer = "overlay"
+max_visible = 0
+monitors = [ "HDMI-A-1" ]
 offset_x = 20
 offset_y = 8
 position = "top_right"
-scale = 1.0
+scale = 0.80000000447034836
 show_actions = true
 show_app_name = true
 
@@ -411,10 +476,16 @@ video_directory = "/etc/nixos/assets/wallpapers"
 color_range = "full"
 quality = "medium"
 video_codec = "av1"
+video_qp = 10
+
+[plugin_settings."noctalia/wallhaven"]
+api_key = "Oz5LOOqKLxic475nsCvLsvTVph1xh52f"
+browser_placement = "floating"
+download_dir = "/etc/nixos/assets/wallpapers"
 
 [plugins]
-auto_update = true
-enabled = [ "noctalia/bongocat", "dotnetrob/cat", "noctalia/screen_recorder", "noctalia/mpvpaper" ]
+auto_update = "all"
+enabled = [ "noctalia/bongocat", "dotnetrob/cat", "noctalia/screen_recorder" ]
 
     [[plugins.source]]
     enabled = true
@@ -431,20 +502,22 @@ enabled = [ "noctalia/bongocat", "dotnetrob/cat", "noctalia/screen_recorder", "n
 [shell]
 app_icon_color = "primary"
 app_icon_colorize = false
-avatar_path = "/home/isolde/nixos/assets/cat.jpg"
+avatar_path = "/home/isolde/nixos/assets/angel.jpg"
 button_borders = true
+card_borders = true
 clipboard_auto_paste = "auto"
 clipboard_confirm_clear_history = true
 clipboard_enabled = true
 clipboard_history_max_entries = 100
 clipboard_image_action_command = ""
+clipboard_keep_from_closed_apps = true
 corner_radius_scale = 1.0
 date_format = "%A, %x"
 disable_mipmaps = false
 external_ip_enabled = false
 font_family = "DejaVu Sans"
 input_borders = true
-launch_apps_as_systemd_services = false
+launch_apps_as_systemd_services = true
 launch_apps_custom_command = ""
 niri_overview_type_to_launch_enabled = false
 offline_mode = false
@@ -454,6 +527,7 @@ popup_borders = true
 popup_shadows = true
 screen_time_enabled = false
 settings_show_advanced = true
+settings_window_translucent = false
 setup_wizard_enabled = true
 shared_gl_context = true
 show_location = true
@@ -465,7 +539,10 @@ time_format = "{:%H:%M}"
     speed = 1.0
 
     [shell.greeter_sync]
-    auto_sync = false
+    auto_sync = true
+    privilege_command = "sudo"
+
+    [shell.keyboard_layout]
 
     [shell.launcher]
     app_grid = false
@@ -473,7 +550,10 @@ time_format = "{:%H:%M}"
     categories = false
     compact = true
     fetch_exchange_rates = true
+    pinned = []
     provider_prefix = "/"
+    show_app_actions = false
+    show_app_origin_indicator = true
     show_icons = true
     sort_by_usage = true
 
@@ -488,6 +568,7 @@ time_format = "{:%H:%M}"
     clipboard_position = "center"
     control_center_placement = "attached"
     control_center_position = "auto"
+    floating_layer = "overlay"
     floating_offset = 8
     launcher_placement = "floating"
     launcher_position = "center"
@@ -523,6 +604,7 @@ time_format = "{:%H:%M}"
     freeze_screen = true
     pipe_command = ""
     pipe_to_command = false
+    remember_last_region = false
     save_to_file = true
     show_cursor = false
 
@@ -592,6 +674,8 @@ key_file = ""
 key_source = "secret-service"
 
 [system.monitor]
+cpu_freq_activity_threshold = 2.5
+cpu_freq_critical_threshold = 4.5
 cpu_poll_seconds = 2.0
 cpu_temp_activity_threshold = 60.0
 cpu_temp_critical_threshold = 85.0
@@ -694,7 +778,15 @@ type = "dotnetrob/cat:cat"
 
 [widget.cat_3]
 input_devices = [ "/dev/input/by-id/usb-SEMICO_USB_Gaming_Keyboard-event-kbd" ]
+scale = 1.3500000000000001
 type = "noctalia/bongocat:cat"
+
+[widget.cat_4]
+type = "dotnetrob/cat:cat"
+
+[widget.clock]
+format = "{:%I:%M %p}"
+type = "clock"
 
 [widget.control-center]
 custom_image = "/home/isolde/nixos/assets/avatar.png"
@@ -746,6 +838,10 @@ type = "sysmon"
 stat = "net_tx"
 type = "sysmon"
 
+[widget.notes]
+enabled = false
+type = "notes"
+
 [widget.notifications]
 hide_when_no_unread = true
 type = "notifications"
@@ -762,10 +858,20 @@ type = "sysmon"
 type = "noctalia/screen_recorder:recorder"
 
 [widget.spacer]
+interactive = false
 type = "spacer"
 
 [widget.temp]
 stat = "cpu_temp"
 type = "sysmon"
 
+[widget.todo]
+enabled = false
+type = "todo"
 
+[widget.w-engine-widget]
+type = "tadomika_ari/w-engine:w-engine-widget"
+
+[widget.wallhaven]
+enabled = false
+type = "wallhaven"

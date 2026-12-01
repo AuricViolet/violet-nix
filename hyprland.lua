@@ -9,15 +9,20 @@ hl.config({
         mouse_move_enables_dpms = true,
         key_press_enables_dpms = true,
         animate_mouse_windowdragging = false,
-        render_unfocused_fps = 60,
+        initial_workspace_tracking = 2,
+        focus_on_activate = false,
+
     },
     input = {
         accel_profile = "flat",
         sensitivity = 0,
-        follow_mouse = 1,
+        follow_mouse = 2,
     },
     render = {
         direct_scanout = true,
+    },
+    debug = {
+        vfr = false;
     },
     general = {
         gaps_in = 5,
@@ -44,12 +49,11 @@ hl.config({
 
 hl.monitor({
     output = "DP-3",
-    mode = "2560x1440@179.95200",
+    mode = "2560x1440@180",
     position = "0x0",
     scale = 1.0,
-    vrr = 1
+    vrr = 2
 })
-
 hl.monitor({
     output = "HDMI-A-1",
     mode = "1920x1080@60",
@@ -58,6 +62,7 @@ hl.monitor({
     transform = 3,
     vrr = 0
 })
+
 --Workspaces setup
 hl.workspace_rule({workspace = "1", monitor = "DP-3", default = true})
 hl.workspace_rule({workspace = "2", monitor = "DP-3"})
@@ -71,8 +76,15 @@ hl.workspace_rule({workspace = "9", monitor = "HDMI-A-1"})
 hl.workspace_rule({workspace = "10", monitor = "HDMI-A-1"})
 
 --Window Rules
-hl.window_rule({ match = { class = "^steam_app_.*$" }, render_unfocused = true; fullscreen = true, no_blur = true, no_anim = true, immediate = true })
-hl.window_rule({ match = { class = "ffxiv_dx11.exe" }, render_unfocused = true; fullscreen = true, no_blur = true, no_anim = true, immediate = true })
+hl.window_rule({ match = { content = "game"}, render_unfocused = true, no_blur = true, no_anim = true, immediate = true })
+hl.window_rule({ match = { class = "^steam_app_.*$" }, render_unfocused = true, no_blur = true, no_anim = true, immediate = true })
+hl.window_rule({ match = { class = "ffxiv_dx11.exe" }, render_unfocused = true, fullscreen = true, no_blur = true, no_anim = true, immediate = true })
+hl.window_rule({ match = { modal = true }, float = true })
+hl.window_rule({ match = { class = ".*dialog.*" }, float = true })
+hl.window_rule({ match = { class = "Unity", title = "" }, no_focus = true })
+hl.window_rule({ name = "unity-float-subwindows",match = { class = "^(Unity)$" }, float = true })
+hl.window_rule({ name = "unity-tooltip-nofocus", match = { class = "^(Unity)$", title = "^(UnityTooltipWindow)$", }, no_focus = true})
+
 -- Binds
 local Mod = "SUPER" -- Sets "Windows" key as main modifier
 
@@ -82,6 +94,7 @@ hl.bind(Mod .. " + A", hl.dsp.window.swap({direction = "l"}))
 hl.bind(Mod .. " + D", hl.dsp.window.swap({direction = "r"}))
 hl.bind(Mod .. " + Q", hl.dsp.window.close())
 hl.bind(Mod .. " + T", hl.dsp.exec_cmd("kitty"))
+hl.bind(Mod .. " + Z", hl.dsp.exec_cmd("gsr-ui"))
 hl.bind(Mod .. " + R", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
 hl.bind (Mod .. " + E", hl.dsp.exec_cmd("dolphin"))
 hl.bind(Mod .. " + F", hl.dsp.window.fullscreen())
