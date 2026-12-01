@@ -24,6 +24,7 @@ Includes the following:
 <ul>
   <li>Cachy Kernel w/ SCX & Ananicy rules </li>
   <li>Cachix setup for quick builds</li>
+  <li>Sops-nix for declarative secret management</li>
   <li>Home-manager</li>
   <li>Plasma-manager</li>
   <li>Nixvim </li>
